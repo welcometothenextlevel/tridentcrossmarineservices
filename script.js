@@ -64,27 +64,44 @@
       + '&body=' + encodeURIComponent(body);
   });
 
-  /* ---- Reveal sections on scroll ---- */
-  var targets = document.querySelectorAll(
+  /* ---- Reveal sections on scroll ----
+     Deliberately rect-based rather than IntersectionObserver: the elements start
+     hidden, so anything that stops the observer firing would leave the page blank.
+     A plain geometry check can't fail that way. */
+  var targets = Array.prototype.slice.call(document.querySelectorAll(
     '.section-head, .service, .why-list, .story-step, .gallery figure, .review, .area-list, .quote-form, .contact-direct, .trust-item'
-  );
+  ));
 
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-in');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  targets.forEach(function (el, i) {
+    el.classList.add('reveal');
+    el.style.transitionDelay = (i % 3) * 70 + 'ms';
+  });
 
-    Array.prototype.forEach.call(targets, function (el, i) {
-      el.classList.add('reveal');
-      el.style.transitionDelay = (i % 3) * 70 + 'ms';
-      io.observe(el);
+  var ticking = false;
+
+  function sweep() {
+    ticking = false;
+    var limit = window.innerHeight * 0.92;
+    targets = targets.filter(function (el) {
+      if (el.getBoundingClientRect().top < limit) {
+        el.classList.add('is-in');
+        return false;
+      }
+      return true;
     });
+    if (!targets.length) {
+      window.removeEventListener('scroll', request);
+      window.removeEventListener('resize', request);
+    }
   }
+
+  function request() {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(sweep); }
+  }
+
+  window.addEventListener('scroll', request, { passive: true });
+  window.addEventListener('resize', request);
+  sweep();
 
   /* ---- Footer year ---- */
   document.getElementById('year').textContent = String(new Date().getFullYear());

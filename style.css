@@ -196,10 +196,10 @@ a { color: inherit; text-decoration: none; }
 
 .hero {
   position: relative;
-  min-height: 92vh;
+  min-height: 88vh;
   display: flex;
-  align-items: flex-end;
-  padding: calc(var(--header-h) + var(--s9)) 0 var(--s9);
+  align-items: center;
+  padding: calc(var(--header-h) + var(--s8)) 0 var(--s8);
   overflow: hidden;
 }
 
@@ -367,6 +367,7 @@ a { color: inherit; text-decoration: none; }
 }
 .story-tag {
   position: absolute;
+  z-index: 2; /* images carry a filter, which makes them paint above unlayered siblings */
   top: var(--s4); left: var(--s4);
   background: rgba(6,15,29,.86);
   border: 1px solid var(--navy-line);
@@ -603,6 +604,14 @@ a.contact-line:hover .contact-value { color: var(--gold); }
 
   .burger { display: flex; }
 
+  /* backdrop-filter would make the header a containing block for the
+     fixed-position menu below, collapsing it to zero height */
+  .site-header {
+    background: var(--navy);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
   .nav {
     position: fixed;
     inset: var(--header-h) 0 0 0;
@@ -653,6 +662,10 @@ a.contact-line:hover .contact-value { color: var(--gold); }
   .brand-name { font-size: 1.24rem; }
   .contact-line { flex-direction: column; gap: 2px; }
   .contact-line .contact-label { width: auto; }
+
+  /* keep long eyebrow labels on one line beside their rule */
+  .label { font-size: 0.62rem; letter-spacing: 0.16em; gap: var(--s2); }
+  .label::before { width: 22px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
