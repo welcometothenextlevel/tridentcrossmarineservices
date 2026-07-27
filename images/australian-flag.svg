@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" role="img" aria-label="Flag of Australia">
+  <rect width="1280" height="640" fill="#00008B"/>
+
+  <!-- Union Jack canton -->
+  <g>
+    <clipPath id="canton"><rect width="640" height="320"/></clipPath>
+    <g clip-path="url(#canton)">
+      <rect width="640" height="320" fill="#00008B"/>
+      <!-- white diagonals -->
+      <path d="M0,0 L640,320 M640,0 L0,320" stroke="#fff" stroke-width="64"/>
+      <!-- red diagonals, offset per proper Union Jack counterchange -->
+      <path d="M0,0 L640,320" stroke="#FF0000" stroke-width="21.3" clip-path="url(#canton)"/>
+      <path d="M640,0 L0,320" stroke="#FF0000" stroke-width="21.3" clip-path="url(#canton)"/>
+      <!-- white cross -->
+      <path d="M320,0 V320 M0,160 H640" stroke="#fff" stroke-width="106.7"/>
+      <!-- red cross -->
+      <path d="M320,0 V320 M0,160 H640" stroke="#FF0000" stroke-width="64"/>
+    </g>
+  </g>
+
+  <!-- Commonwealth Star (7 points) below the canton -->
+  <g fill="#fff">
+    <path d="M320,352 l19.9,61.3 64.5,0 -52.2,37.9 19.9,61.3 -52.1,-37.9 -52.1,37.9 19.9,-61.3 -52.2,-37.9 64.5,0 z"/>
+  </g>
+
+  <!-- Southern Cross -->
+  <g fill="#fff">
+    <!-- Alpha Crucis -->
+    <path d="M886,464 l13.3,41 43.1,0 -34.9,25.3 13.3,41 -34.8,-25.3 -34.8,25.3 13.3,-41 -34.9,-25.3 43.1,0 z"/>
+    <!-- Beta Crucis -->
+    <path d="M768,272 l13.3,41 43.1,0 -34.9,25.3 13.3,41 -34.8,-25.3 -34.8,25.3 13.3,-41 -34.9,-25.3 43.1,0 z"/>
+    <!-- Gamma Crucis -->
+    <path d="M886,112 l13.3,41 43.1,0 -34.9,25.3 13.3,41 -34.8,-25.3 -34.8,25.3 13.3,-41 -34.9,-25.3 43.1,0 z"/>
+    <!-- Delta Crucis -->
+    <path d="M1010,208 l13.3,41 43.1,0 -34.9,25.3 13.3,41 -34.8,-25.3 -34.8,25.3 13.3,-41 -34.9,-25.3 43.1,0 z"/>
+    <!-- Epsilon Crucis (smaller, 5-pointed) -->
+    <path d="M952,352 l8.6,26.4 27.8,0 -22.5,16.3 8.6,26.4 -22.5,-16.3 -22.5,16.3 8.6,-26.4 -22.5,-16.3 27.8,0 z"/>
+  </g>
+</svg>

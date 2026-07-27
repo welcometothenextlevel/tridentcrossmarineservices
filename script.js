@@ -59,7 +59,7 @@
       '— Sent from tridentcrossmarineservices'
     ].join('\n');
 
-    window.location.href = 'mailto:joesantschi@outlook.com'
+    window.location.href = 'mailto:tridentcrossmarineservices@gmail.com'
       + '?subject=' + encodeURIComponent('Quote request — ' + name)
       + '&body=' + encodeURIComponent(body);
   });
