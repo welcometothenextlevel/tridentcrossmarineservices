@@ -204,6 +204,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 .hero-media { position: absolute; inset: 0; }
+.hero-media picture { display: block; width: 100%; height: 100%; }
 .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
 .hero-media::after {
   content: "";
@@ -634,7 +635,7 @@ a.contact-line:hover .contact-value { color: var(--gold); }
   body.nav-locked { overflow: hidden; }
 
   .hero { min-height: 88vh; padding-top: calc(var(--header-h) + var(--s8)); }
-  .hero-media img { object-position: 58% 50%; }
+  .hero-media img { object-position: 50% 42%; }
 
   .trust-inner { grid-template-columns: 1fr 1fr; gap: var(--s5) 0; }
   .trust-item:nth-child(odd) { border-left: 0; padding-left: 0; }
