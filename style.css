@@ -823,3 +823,21 @@ a.contact-line:hover .contact-value { color: var(--gold); }
     flex: 1 1 100%;
   }
 }
+
+/* ---------- Footer credit ---------- */
+
+.footer-credit {
+  margin-top: var(--s3);
+  font-size: 0.76rem;
+  color: rgba(255,255,255,.38);
+}
+.footer-credit a {
+  color: rgba(255,255,255,.62);
+  border-bottom: 1px solid var(--navy-line);
+  padding-bottom: 1px;
+  transition: color .2s ease, border-color .2s ease;
+}
+.footer-credit a:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
